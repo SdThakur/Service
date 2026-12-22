@@ -61,6 +61,21 @@ python Service.py
 pytest
 ```
 
+## Benchmark
+
+```bash
+python benchmark.py
+```
+
+Measured over localhost with one worker on 4 CPUs, Python 3.13 and simulated models (50 tokens per answer), across three runs. The load generator ran on the same machine. These figures describe the gateway only, not a real model.
+
+| Scenario | Result |
+|----------|--------|
+| One request at a time, instant model | 1.5–1.9 ms median total time |
+| 200 concurrent streams, 10 ms per token | 1000 of 1000 completed, p95 time to first token 127–162 ms |
+| Primary model hanging, breaker closed | First token after about 2.0 s |
+| Primary model hanging, breaker open | First token after about 1 ms (median) |
+
 ## API
 
 ### `POST /v1/chat/stream`
